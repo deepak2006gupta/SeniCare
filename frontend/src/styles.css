@@ -1,7 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
-
 :root {
-  font-family: "DM Sans", sans-serif;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
   color: #15332c;
   background: #f1f5ef;
   font-synthesis: none;
@@ -30,7 +28,8 @@ body {
 }
 
 button,
-a {
+a,
+input {
   font: inherit;
 }
 
@@ -65,7 +64,7 @@ a {
   place-items: center;
   color: white;
   background: var(--green);
-  font-family: "Manrope", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   font-weight: 800;
   letter-spacing: -0.05em;
 }
@@ -76,7 +75,7 @@ a {
 }
 
 .brand strong {
-  font-family: "Manrope", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
 .brand small {
@@ -91,6 +90,26 @@ a {
   color: var(--green);
   font-size: 14px;
   font-weight: 700;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.text-button {
+  padding: 7px 0;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: var(--danger);
 }
 
 .live-dot {
@@ -131,7 +150,7 @@ p {
 
 h1,
 h2 {
-  font-family: "Manrope", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
 h1 {
@@ -163,6 +182,53 @@ h1 {
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
+.demo-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.secondary-button,
+.submit-button {
+  padding: 13px 17px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.secondary-button {
+  border: 1px solid #bfd0c9;
+  color: var(--ink);
+  background: rgba(251, 252, 248, 0.8);
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: white;
+  transform: translateY(-1px);
+}
+
+.submit-button {
+  margin-top: 22px;
+  border: 0;
+  color: white;
+  background: var(--green);
+}
+
+.submit-button:hover {
+  background: #125846;
+  transform: translateY(-1px);
+}
+
+.secondary-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.full-width {
+  width: 100%;
+}
+
 .demo-button:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 20px 42px rgba(21, 51, 44, 0.25);
@@ -187,13 +253,27 @@ h1 {
   color: #b7ccc5;
 }
 
-.error-banner {
+.notice-banner {
   margin-bottom: 20px;
   padding: 14px 18px;
-  border: 1px solid #e0aaa1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid #b8d8ca;
   border-radius: 12px;
-  color: #8c3027;
-  background: #fff0ed;
+  color: var(--green);
+  background: #e9f5ef;
+  font-weight: 600;
+}
+
+.notice-banner button {
+  border: 0;
+  color: var(--green);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 .priority-banner {
@@ -297,6 +377,8 @@ aside {
 
 .profile-card,
 .agent-panel,
+.assessment-form,
+.profile-form,
 .risk-card,
 .history-card,
 .disclaimer {
@@ -321,7 +403,7 @@ aside {
   place-items: center;
   color: white;
   background: #d68d5f;
-  font-family: "Manrope", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   font-size: 20px;
   font-weight: 800;
 }
@@ -377,7 +459,7 @@ aside {
 
 .metric-card strong {
   margin-bottom: 9px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   font-size: 22px;
   letter-spacing: -0.03em;
 }
@@ -399,9 +481,92 @@ aside {
 }
 
 .agent-panel,
+.assessment-form,
+.profile-form,
 .risk-card,
 .history-card {
   padding: 24px;
+}
+
+.assessment-form label,
+.profile-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.assessment-form input,
+.profile-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid #ccd8d2;
+  border-radius: 10px;
+  outline: none;
+  color: var(--ink);
+  background: white;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.assessment-form input:focus,
+.profile-form input:focus {
+  border-color: #4f9982;
+  box-shadow: 0 0 0 3px rgba(23, 107, 87, 0.1);
+}
+
+.form-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.input-with-unit {
+  position: relative;
+  display: block;
+}
+
+.input-with-unit input {
+  padding-right: 52px;
+}
+
+.input-with-unit small {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.toggle-row {
+  min-height: 44px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #ccd8d2;
+  border-radius: 10px;
+  color: var(--ink);
+  background: white;
+}
+
+.toggle-row input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--green);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.profile-form .section-heading {
+  margin-bottom: 5px;
 }
 
 .section-heading {
@@ -496,10 +661,6 @@ aside {
 }
 
 .history-list li {
-  padding: 12px 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -517,6 +678,23 @@ aside {
 .history-dot.critical,
 .history-dot.urgent {
   background: var(--danger);
+}
+
+.history-list button {
+  width: 100%;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  color: var(--ink);
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+
+.history-list button:hover strong {
+  color: var(--green);
 }
 
 .history-list strong,
@@ -567,6 +745,10 @@ aside {
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 680px) {
@@ -588,6 +770,10 @@ aside {
     font-size: 12px;
   }
 
+  .top-actions {
+    gap: 12px;
+  }
+
   .hero {
     grid-template-columns: 1fr;
     gap: 26px;
@@ -599,6 +785,10 @@ aside {
 
   .demo-button {
     width: 100%;
+  }
+
+  .demo-actions {
+    flex-direction: column-reverse;
   }
 
   .priority-banner {
@@ -623,6 +813,7 @@ aside {
   }
 
   .metrics-grid,
+  .form-grid,
   aside {
     grid-template-columns: 1fr;
   }

@@ -2,26 +2,15 @@
 
 An explainable multi-agent care decision prototype for monitoring elder health,
 predicting risk, coordinating care decisions, and notifying family members.
+The current MVP runs entirely in the browser and stores its data in
+`localStorage`, so no backend is required.
 
 ## Project structure
 
-- `backend/` - FastAPI API, agents, SQLite storage, WebSockets, notifications
-- `frontend/` - React and TypeScript dashboard
+- `frontend/` - React JSX, local JavaScript care agents, and browser persistence
+- `backend/` - preserved FastAPI prototype for a later integration phase
 
 ## Run locally
-
-### Backend
-
-```powershell
-cd backend
-python -m pip install -r requirements.txt
-python -m uvicorn app.main:app --reload
-```
-
-The API is available at `http://localhost:8000` and Swagger UI at
-`http://localhost:8000/docs`.
-
-### Frontend
 
 ```powershell
 cd frontend
@@ -31,8 +20,10 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-Notifications default to `SIMULATION` mode. See `backend/.env.example` for live
-Gmail SMTP settings.
+The frontend supports manual assessments, deterministic stable and critical
+scenarios, editable elder details, explainable agent decisions, simulated
+family alerts, and persistent history. Use **Reset data** to clear browser
+storage.
 
 > ElderCare AI is a decision-support prototype. It does not provide medical
 > diagnosis or replace professional care.
